@@ -1,7 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
-import { DUMMY_CATEGORIES } from '../dummy-categories';
-
-const randomIndex = Math.floor(Math.random() * DUMMY_CATEGORIES.length);
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-categories',
@@ -9,10 +6,13 @@ const randomIndex = Math.floor(Math.random() * DUMMY_CATEGORIES.length);
   styleUrl: './categories.css',
 })
 export class CategoriesComponent {
-  selectedCategory = signal(DUMMY_CATEGORIES[randomIndex]);
-  imagePath = computed(() => this.selectedCategory().icon);
+  @Input({ required: true }) icon!: string;
+  @Input({ required: true }) name!: string;
 
+  get imagePath() {
+    return this.icon;
+  }
   onSelecCategory() {
-    this.selectedCategory.set(DUMMY_CATEGORIES[randomIndex]);
+    console.log('selected');
   }
 }

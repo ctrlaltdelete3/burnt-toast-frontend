@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { HeaderComponent } from './header/header';
 import { CategoriesComponent } from './categories/categories';
+import { DUMMY_CATEGORIES } from './dummy-categories';
 
 @Component({
   selector: 'app-root',
@@ -9,5 +10,5 @@ import { CategoriesComponent } from './categories/categories';
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('burnt-toast-frontend');
+  categories = DUMMY_CATEGORIES;
 }
