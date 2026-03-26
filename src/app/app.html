@@ -3,13 +3,28 @@
 <main>
   <ul id="categories">
     <li>
-      <app-categories [icon]="categories[0].icon" [name]="categories[0].name" />
+      <app-categories
+        [id]="categories[0].id"
+        [icon]="categories[0].icon"
+        [name]="categories[0].name"
+        (choose)="onSelectCategory($event)"
+      />
     </li>
     <li>
-      <app-categories [icon]="categories[1].icon" [name]="categories[1].name" />
+      <app-categories
+        [id]="categories[1].id"
+        [icon]="categories[1].icon"
+        [name]="categories[1].name"
+        (choose)="onSelectCategory($event)"
+      />
     </li>
     <li>
-      <app-categories [icon]="categories[2].icon" [name]="categories[2].name" />
+      <app-categories
+        [id]="categories[2].id"
+        [icon]="categories[2].icon"
+        [name]="categories[2].name"
+        (choose)="onSelectCategory($event)"
+      />
     </li>
   </ul>
 </main>

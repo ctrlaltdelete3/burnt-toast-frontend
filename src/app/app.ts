@@ -11,4 +11,9 @@ import { DUMMY_CATEGORIES } from './dummy-categories';
 })
 export class App {
   categories = DUMMY_CATEGORIES;
+
+  //TODO: check the flow
+  onSelectCategory(id: string) {
+    console.log('Selected category: ' + id);
+  }
 }
