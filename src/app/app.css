@@ -1,0 +1,14 @@
+main {
+  display: flex;
+  height: calc(100vh - 64px);
+}
+
+#categories {
+  width: 220px;
+  min-width: 220px;
+  background-color: #fff;
+  border-right: 1px solid #ddd;
+  padding: 1rem 0;
+  list-style: none;
+  overflow-y: auto;
+}
