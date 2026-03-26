@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-categories',
@@ -6,14 +6,12 @@ import { Component, computed, input } from '@angular/core';
   styleUrl: './categories.css',
 })
 export class CategoriesComponent {
-  // @Input({ required: true }) icon!: string;
-  // @Input({ required: true }) name!: string;
-  icon = input.required<string>();
-  name = input.required<string>();
+  @Input({ required: true }) icon!: string;
+  @Input({ required: true }) name!: string;
 
-  imagePath = computed(() => {
-    return this.icon();
-  });
+  get imagePath() {
+    return this.icon;
+  }
 
   onSelecCategory() {
     console.log('selected');
