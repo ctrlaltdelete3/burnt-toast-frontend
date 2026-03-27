@@ -12,7 +12,7 @@ import { RecipesComponent } from './recipes/recipes';
 })
 export class App {
   categories = DUMMY_CATEGORIES;
-  selectedCategoryId = 'c1';
+  selectedCategoryId?: string;
 
   get selectedCategory() {
     return this.categories.find((category) => category.id === this.selectedCategoryId);

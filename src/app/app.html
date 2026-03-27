@@ -2,16 +2,17 @@
 
 <main>
   <ul id="categories">
-    <li>
-      <app-categories [category]="categories[0]" (choose)="onSelectCategory($event)" />
-    </li>
-    <li>
-      <app-categories [category]="categories[1]" (choose)="onSelectCategory($event)" />
-    </li>
-    <li>
-      <app-categories [category]="categories[2]" (choose)="onSelectCategory($event)" />
-    </li>
+    @for (item of categories; track item.id) {
+      <li>
+        <app-categories [category]="item" (choose)="onSelectCategory($event)" />
+      </li>
+    }
   </ul>
-
-  <app-recipes [name]="selectedCategory?.name"></app-recipes>
+  <div id="main-content">
+    @if (selectedCategory) {
+      <app-recipes [categoryId]="selectedCategory.id" [name]="selectedCategory.name"></app-recipes>
+    } @else {
+      <p id="fallback">Select one category to see the recipes!</p>
+    }
+  </div>
 </main>

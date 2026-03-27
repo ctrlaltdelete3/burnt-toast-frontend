@@ -1,1 +1,16 @@
-<h2>{{ name }}</h2>
+<section id="recipes">
+  <header>
+    <h2>{{ name }} - recipes</h2>
+    <menu>
+      <button>Add recipe</button>
+    </menu>
+  </header>
+
+  <ul>
+    @for (item of selectedCategoryRecipes; track item.id) {
+      <li>
+        <app-recipe [recipe]="item"></app-recipe>
+      </li>
+    }
+  </ul>
+</section>
