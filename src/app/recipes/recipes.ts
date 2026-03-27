@@ -7,5 +7,5 @@ import { Component, Input } from '@angular/core';
   styleUrl: './recipes.css',
 })
 export class RecipesComponent {
-  @Input({ required: true }) name!: string;
+  @Input() name?: string;
 }

@@ -15,9 +15,9 @@ export class App {
   selectedCategoryId = 'c1';
 
   get selectedCategory() {
-    return this.categories.find((category) => category.id === this.selectedCategoryId)!;
+    return this.categories.find((category) => category.id === this.selectedCategoryId);
   }
-  //TODO: check the flow
+
   onSelectCategory(id: string) {
     this.selectedCategoryId = id;
   }
