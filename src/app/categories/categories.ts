@@ -1,4 +1,4 @@
-import { Component, Input, output } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-categories',
@@ -9,9 +9,7 @@ export class CategoriesComponent {
   @Input({ required: true }) id!: string;
   @Input({ required: true }) icon!: string;
   @Input({ required: true }) name!: string;
-  // @Output() choose = new EventEmitter();
-
-  choose = output();
+  @Output() choose = new EventEmitter<string>();
 
   get imagePath() {
     return this.icon;
