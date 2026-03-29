@@ -1,10 +1,5 @@
 import { Component, Input } from '@angular/core';
-interface Recipe {
-  id: string;
-  categoryId: string;
-  title: string;
-  descritpion: string;
-}
+import { type Recipe } from './recipe.model';
 
 @Component({
   selector: 'app-recipe',

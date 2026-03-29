@@ -1,25 +1,14 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-
-// type Category = {
-//   id: string;
-//   name: string;
-//   icon: string;
-// };
-
-interface Category {
-  id: string;
-  name: string;
-  icon: string;
-}
+import { type Category } from './category.model';
 
 @Component({
-  selector: 'app-categories',
-  templateUrl: './categories.html',
-  styleUrl: './categories.css',
+  selector: 'app-category',
+  templateUrl: './category.html',
+  styleUrl: './category.css',
 })
-export class CategoriesComponent {
+export class CategoryComponent {
   @Input({ required: true }) category!: Category;
-
+  @Input({ required: true }) selected!: boolean;
   @Output() choose = new EventEmitter<string>();
 
   get imagePath() {

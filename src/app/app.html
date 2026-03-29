@@ -2,9 +2,13 @@
 
 <main>
   <ul id="categories">
-    @for (item of categories; track item.id) {
+    @for (category of categories; track category.id) {
       <li>
-        <app-categories [category]="item" (choose)="onSelectCategory($event)" />
+        <app-category
+          [category]="category"
+          [selected]="category.id === selectedCategoryId"
+          (choose)="onSelectCategory($event)"
+        />
       </li>
     }
   </ul>

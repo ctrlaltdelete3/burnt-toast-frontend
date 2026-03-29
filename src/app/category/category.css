@@ -27,12 +27,20 @@ button {
   border: 1px solid #ddd;
   border-radius: 8px;
   cursor: pointer;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 button:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: #4aa86a;
+  border-color: #3d9059;
+  box-shadow: 0 4px 12px rgba(74, 168, 106, 0.3);
   transform: translateY(-2px);
+}
+
+button:hover span {
+  color: white;
 }
 
 button img {
@@ -45,4 +53,14 @@ button span {
   font-size: 0.8rem;
   font-weight: 500;
   color: #333;
+}
+
+button.active {
+  background-color: #4aa86a;
+  border-color: #3d9059;
+  box-shadow: 0 4px 12px rgba(74, 168, 106, 0.3);
+}
+
+button.active span {
+  color: white;
 }

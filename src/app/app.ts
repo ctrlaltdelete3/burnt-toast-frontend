@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { HeaderComponent } from './header/header';
-import { CategoriesComponent } from './categories/categories';
+import { CategoryComponent } from './category/category';
 import { DUMMY_CATEGORIES } from './dummy-categories';
 import { RecipesComponent } from './recipes/recipes';
 
 @Component({
   selector: 'app-root',
-  imports: [HeaderComponent, CategoriesComponent, RecipesComponent],
+  imports: [HeaderComponent, CategoryComponent, RecipesComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

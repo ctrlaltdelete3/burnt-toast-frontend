@@ -1,5 +1,5 @@
 <div>
-  <button (click)="onSelecCategory()">
+  <button [class.active]="selected" (click)="onSelecCategory()">
     <img [src]="imagePath" [alt]="category.name" />
     <span>{{ category.name }}</span>
   </button>
