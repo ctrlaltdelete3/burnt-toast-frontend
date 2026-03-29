@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { type Recipe } from './recipe.model';
 
 @Component({
@@ -9,4 +9,9 @@ import { type Recipe } from './recipe.model';
 })
 export class RecipeComponent {
   @Input({ required: true }) recipe!: Recipe;
+  @Output() delete = new EventEmitter<string>();
+
+  onDelete() {
+    this.delete.emit(this.recipe.id);
+  }
 }

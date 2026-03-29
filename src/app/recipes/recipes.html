@@ -9,7 +9,7 @@
   <ul>
     @for (item of selectedCategoryRecipes; track item.id) {
       <li>
-        <app-recipe [recipe]="item"></app-recipe>
+        <app-recipe [recipe]="item" (delete)="onDeleteRecipe($event)"></app-recipe>
       </li>
     }
   </ul>

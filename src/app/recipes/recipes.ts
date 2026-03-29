@@ -34,4 +34,8 @@ export class RecipesComponent {
   get selectedCategoryRecipes() {
     return this.recipes.filter((recipe) => recipe.categoryId === this.categoryId);
   }
+
+  onDeleteRecipe(id: string) {
+    this.recipes = this.recipes.filter((recipe) => recipe.id !== id);
+  }
 }

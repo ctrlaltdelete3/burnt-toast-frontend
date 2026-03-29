@@ -4,7 +4,9 @@ article {
   border-radius: 8px;
   padding: 1rem 1.25rem;
   cursor: pointer;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 article:hover {
@@ -27,6 +29,9 @@ p {
 
 .actions {
   margin: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
 }
 
 .actions button {
@@ -43,4 +48,23 @@ p {
 
 .actions button:hover {
   background-color: #3d9059;
+}
+
+.actions button.delete {
+  background-color: transparent;
+  color: #c0392b;
+  border: 1px solid #c0392b;
+  border-radius: 6px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.actions button.delete:hover {
+  background-color: #c0392b;
+  color: white;
 }
