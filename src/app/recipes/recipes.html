@@ -1,8 +1,12 @@
+@if (isAddingRecipe) {
+  <app-new-recipe (ifCancel)="onCancelAddRecipe()"></app-new-recipe>
+}
+
 <section id="recipes">
   <header>
     <h2>{{ name }} - recipes</h2>
     <menu>
-      <button>Add recipe</button>
+      <button (click)="onStartAddRecipe()">Add recipe</button>
     </menu>
   </header>
 

@@ -1,15 +1,18 @@
 import { Component, Input } from '@angular/core';
 import { RecipeComponent } from './recipe/recipe';
+import { NewRecipeComponent } from './new-recipe/new-recipe';
 
 @Component({
   selector: 'app-recipes',
-  imports: [RecipeComponent],
+  imports: [RecipeComponent, NewRecipeComponent],
   templateUrl: './recipes.html',
   styleUrl: './recipes.css',
 })
 export class RecipesComponent {
   @Input({ required: true }) categoryId!: string;
   @Input({ required: true }) name?: string;
+  isAddingRecipe = false;
+
   recipes = [
     {
       id: 'r1',
@@ -37,5 +40,13 @@ export class RecipesComponent {
 
   onDeleteRecipe(id: string) {
     this.recipes = this.recipes.filter((recipe) => recipe.id !== id);
+  }
+
+  onStartAddRecipe() {
+    this.isAddingRecipe = true;
+  }
+
+  onCancelAddRecipe() {
+    this.isAddingRecipe = false;
   }
 }
