@@ -27,6 +27,15 @@ export class RecipesService {
     },
   ];
 
+  constructor() {
+    const recipes = localStorage.getItem('recipes');
+    if (recipes) {
+      const parsedRecipes = JSON.parse(recipes);
+      if (parsedRecipes.length > 0) {
+        this.recipes = parsedRecipes;
+      }
+    }
+  }
   getCategoryRecepies(categoryId: string) {
     return this.recipes.filter((recipe) => recipe.categoryId === categoryId);
   }
@@ -39,9 +48,15 @@ export class RecipesService {
       descritpion: recipeData.descritpion,
       createdAt: new Date(),
     });
+    this.saveRecipes();
   }
 
   removeRecipe(id: string) {
     this.recipes = this.recipes.filter((recipe) => recipe.id !== id);
+    this.saveRecipes();
+  }
+
+  private saveRecipes() {
+    localStorage.setItem('recipes', JSON.stringify(this.recipes));
   }
 }
