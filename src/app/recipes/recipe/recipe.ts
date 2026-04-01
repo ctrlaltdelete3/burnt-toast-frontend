@@ -1,8 +1,8 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { type Recipe } from './recipe.model';
 import { CardComponent } from '../../shared/card/card';
-
+import { RecipesService } from '../recipes.service';
 @Component({
   selector: 'app-recipe',
   imports: [CardComponent, DatePipe],
@@ -11,9 +11,9 @@ import { CardComponent } from '../../shared/card/card';
 })
 export class RecipeComponent {
   @Input({ required: true }) recipe!: Recipe;
-  @Output() delete = new EventEmitter<string>();
+  private recipeService = inject(RecipesService);
 
   onDelete() {
-    this.delete.emit(this.recipe.id);
+    this.recipeService.removeRecipe(this.recipe.id);
   }
 }

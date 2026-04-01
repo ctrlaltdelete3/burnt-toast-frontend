@@ -1,7 +1,6 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NewRecipeData } from '../recipe/recipe.model';
-
+import { RecipesService } from '../recipes.service';
 @Component({
   selector: 'app-new-recipe',
   imports: [FormsModule],
@@ -9,19 +8,23 @@ import { NewRecipeData } from '../recipe/recipe.model';
   styleUrl: './new-recipe.css',
 })
 export class NewRecipeComponent {
-  @Output() ifCancel = new EventEmitter();
-  @Output() add = new EventEmitter<NewRecipeData>();
+  @Input({ required: true }) categoryId!: string;
+  @Output() ifClose = new EventEmitter();
   enteredTitle = '';
   enteredDescription = '';
-
+  private recipesService = inject(RecipesService);
   onCancel() {
-    this.ifCancel.emit();
+    this.ifClose.emit();
   }
 
   onSubmit() {
-    this.add.emit({
-      title: this.enteredTitle,
-      descritpion: this.enteredDescription,
-    });
+    this.recipesService.addRecipe(
+      {
+        title: this.enteredTitle,
+        descritpion: this.enteredDescription,
+      },
+      this.categoryId,
+    );
+    this.ifClose.emit();
   }
 }

@@ -1,5 +1,5 @@
 @if (isAddingRecipe) {
-  <app-new-recipe (ifCancel)="onCancelAddRecipe()" (add)="onAddRecipe($event)"></app-new-recipe>
+  <app-new-recipe [categoryId]="categoryId" (ifClose)="onCloseAddRecipe()"></app-new-recipe>
 }
 
 <section id="recipes">
@@ -13,7 +13,7 @@
   <ul>
     @for (item of selectedCategoryRecipes; track item.id) {
       <li>
-        <app-recipe [recipe]="item" (delete)="onDeleteRecipe($event)"></app-recipe>
+        <app-recipe [recipe]="item"></app-recipe>
       </li>
     }
   </ul>
