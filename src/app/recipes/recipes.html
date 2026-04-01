@@ -1,5 +1,5 @@
 @if (isAddingRecipe) {
-  <app-new-recipe (ifCancel)="onCancelAddRecipe()"></app-new-recipe>
+  <app-new-recipe (ifCancel)="onCancelAddRecipe()" (add)="onAddRecipe($event)"></app-new-recipe>
 }
 
 <section id="recipes">

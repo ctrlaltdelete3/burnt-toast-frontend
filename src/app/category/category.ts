@@ -1,10 +1,12 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { type Category } from './category.model';
+import { CardComponent } from '../shared/card/card';
 
 @Component({
   selector: 'app-category',
   templateUrl: './category.html',
   styleUrl: './category.css',
+  imports: [CardComponent],
 })
 export class CategoryComponent {
   @Input({ required: true }) category!: Category;

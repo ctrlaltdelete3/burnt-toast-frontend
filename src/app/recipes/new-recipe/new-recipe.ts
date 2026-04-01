@@ -1,5 +1,6 @@
-import { Component, EventEmitter, Output, signal } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { NewRecipeData } from '../recipe/recipe.model';
 
 @Component({
   selector: 'app-new-recipe',
@@ -9,11 +10,18 @@ import { FormsModule } from '@angular/forms';
 })
 export class NewRecipeComponent {
   @Output() ifCancel = new EventEmitter();
-  enteredTitle = signal('');
-  enteredDescription = signal('');
-  enteredCategpryId = signal('');
+  @Output() add = new EventEmitter<NewRecipeData>();
+  enteredTitle = '';
+  enteredDescription = '';
 
   onCancel() {
     this.ifCancel.emit();
+  }
+
+  onSubmit() {
+    this.add.emit({
+      title: this.enteredTitle,
+      descritpion: this.enteredDescription,
+    });
   }
 }

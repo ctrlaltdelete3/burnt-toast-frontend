@@ -27,6 +27,12 @@ p {
   margin-bottom: 0.75rem;
 }
 
+.date {
+  font-style: italic;
+  color: #999;
+  font-size: 0.78rem;
+}
+
 .actions {
   margin: 0;
   display: flex;
