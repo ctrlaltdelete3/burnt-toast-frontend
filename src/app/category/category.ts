@@ -11,11 +11,7 @@ import { CardComponent } from '../shared/card/card';
 export class CategoryComponent {
   @Input({ required: true }) category!: Category;
   @Input({ required: true }) selected!: boolean;
-  @Output() choose = new EventEmitter<string>();
-
-  get imagePath() {
-    return this.category.icon;
-  }
+  @Output() choose = new EventEmitter<number>();
 
   onSelecCategory() {
     this.choose.emit(this.category.id);
