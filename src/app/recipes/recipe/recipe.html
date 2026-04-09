@@ -1,8 +1,8 @@
 <app-card>
   <article>
     <h2>{{ recipe.title }}</h2>
-    <p class="date">{{ recipe.createdAt | date: 'fullDate' }}</p>
-    <p>{{ recipe.descritpion }}</p>
+    <p class="date">{{ recipe.cookingTime }}</p>
+    <p>{{ recipe.notes }}</p>
     <p class="actions">
       <button>Try it out!</button>
       <button class="delete" (click)="onDelete()">Delete</button>

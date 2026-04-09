@@ -8,23 +8,29 @@ import { RecipesService } from '../recipes.service';
   styleUrl: './new-recipe.css',
 })
 export class NewRecipeComponent {
-  @Input({ required: true }) categoryId!: string;
+  @Input({ required: true }) categoryId!: number;
   @Output() ifClose = new EventEmitter();
   enteredTitle = '';
-  enteredDescription = '';
+  enteredUrl = '';
+  enteredNotes = '';
+  enteredStatus: 'WANT_TO_TRY' | 'TRIED' | 'FAVORITE' = 'WANT_TO_TRY';
+
   private recipesService = inject(RecipesService);
   onCancel() {
     this.ifClose.emit();
   }
 
   onSubmit() {
-    this.recipesService.addRecipe(
-      {
+    this.recipesService
+      .addRecipe(this.categoryId, {
         title: this.enteredTitle,
-        descritpion: this.enteredDescription,
-      },
-      this.categoryId,
-    );
-    this.ifClose.emit();
+        url: this.enteredUrl,
+        notes: this.enteredNotes,
+        status: this.enteredStatus,
+      })
+      .subscribe({
+        next: () => this.ifClose.emit(),
+        error: (error) => console.error('An error occurred while adding new recipe: ', error),
+      });
   }
 }

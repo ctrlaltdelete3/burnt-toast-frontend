@@ -1,4 +1,10 @@
-<div class="backdrop" (click)="onCancel()"></div>
+<div
+  class="backdrop"
+  role="button"
+  tabindex="0"
+  (click)="onCancel()"
+  (keydown.escape)="onCancel()"
+></div>
 <dialog open>
   <h2>Add new recipe</h2>
   <form (ngSubmit)="onSubmit()">
@@ -7,13 +13,19 @@
       <input type="text" id="title" name="title" [(ngModel)]="enteredTitle" />
     </p>
     <p class="form-field">
-      <label for="description">Description</label>
-      <textarea
-        type="text"
-        id="description"
-        name="description"
-        [(ngModel)]="enteredDescription"
-      ></textarea>
+      <label for="url">URL</label>
+      <input type="text" id="url" name="url" [(ngModel)]="enteredUrl" />
+    </p>
+    <p class="form-field">
+      <label for="notes">Notes</label>
+      <input type="text" id="notes" name="notes" [(ngModel)]="enteredNotes" />
+    </p>
+    <p class="form-field">
+      <label for="status">Status</label>
+      <select id="status" name="status" [(ngModel)]="enteredStatus"></select>
+      <option value="WANT_TO_TRY">Want to try</option>
+      <option value="TRIED">Tried</option>
+      <option value="FAVORITE">Favorite</option>
     </p>
     <p class="actions">
       <button type="button" class="cancel" (click)="onCancel()">Cancel</button>

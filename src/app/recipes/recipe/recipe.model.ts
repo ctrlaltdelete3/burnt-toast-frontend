@@ -1,12 +1,27 @@
+export type RecipeStatus = 'WANT_TO_TRY' | 'TRIED' | 'FAVORITE';
+
+export interface Tag {
+  id: number;
+  name: string;
+}
+
 export interface Recipe {
-  id: string;
-  categoryId: string;
+  id: number;
   title: string;
-  descritpion: string;
-  createdAt: Date;
+  url: string;
+  notes: string;
+  categoryId: number;
+  status: RecipeStatus;
+  cookingTime?: number;
+  rating?: number;
+  tags: Tag[];
 }
 
 export interface NewRecipeData {
   title: string;
-  descritpion: string;
+  url: string;
+  notes: string;
+  status: RecipeStatus;
+  rating?: number;
+  cookingTime?: number;
 }

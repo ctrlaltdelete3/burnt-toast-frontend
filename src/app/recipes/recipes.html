@@ -11,7 +11,7 @@
   </header>
 
   <ul>
-    @for (item of selectedCategoryRecipes; track item.id) {
+    @for (item of recipes; track item.id) {
       <li>
         <app-recipe [recipe]="item"></app-recipe>
       </li>
