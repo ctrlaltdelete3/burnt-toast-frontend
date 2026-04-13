@@ -1,0 +1,20 @@
+<main>
+  <ul id="categories">
+    @for (category of categories; track category.id) {
+      <li>
+        <app-category
+          [category]="category"
+          [selected]="category.id === selectedCategoryId"
+          (choose)="onSelectCategory($event)"
+        />
+      </li>
+    }
+  </ul>
+  <div id="main-content">
+    @if (selectedCategory) {
+      <app-recipes [categoryId]="selectedCategory.id" [name]="selectedCategory.name"></app-recipes>
+    } @else {
+      <p id="fallback">Select one category to see the recipes!</p>
+    }
+  </div>
+</main>
