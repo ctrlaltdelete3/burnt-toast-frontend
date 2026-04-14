@@ -4,7 +4,10 @@
 
 <section id="recipes">
   <header>
-    <h2>{{ name }} - recipes</h2>
+    <div>
+      <h2>{{ name }} - Recipes</h2>
+      <p class="category-description">{{ categoryDescription }}</p>
+    </div>
     <menu>
       <button (click)="onStartAddRecipe()">Add recipe</button>
     </menu>

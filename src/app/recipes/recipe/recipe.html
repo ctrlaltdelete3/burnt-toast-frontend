@@ -1,8 +1,21 @@
 <app-card>
   <article>
     <h2>{{ recipe.title }}</h2>
-    <p class="date">{{ recipe.cookingTime }}</p>
+    <p class="date">{{ recipe.createdAt | date: 'dd.MM.yyyy' }}</p>
     <p>{{ recipe.notes }}</p>
+    <p class="status">
+      @switch (recipe.status) {
+        @case ('FAVORITE') {
+          ⭐ Favorite
+        }
+        @case ('TRIED') {
+          ✅ Tried
+        }
+        @case ('WANT_TO_TRY') {
+          🔖 Want to try
+        }
+      }
+    </p>
     <p class="actions">
       <button>Try it out!</button>
       <button class="delete" (click)="onDelete()">Delete</button>

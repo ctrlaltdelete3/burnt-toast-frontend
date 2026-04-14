@@ -12,6 +12,7 @@ import { Recipe } from './recipe/recipe.model';
 export class RecipesComponent implements OnChanges {
   @Input({ required: true }) categoryId!: number;
   @Input({ required: true }) name?: string;
+  @Input({ required: true }) categoryDescription?: string;
   isAddingRecipe = false;
   recipes = signal<Recipe[]>([]);
   private recipesService = inject(RecipesService);

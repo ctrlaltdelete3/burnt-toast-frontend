@@ -14,6 +14,7 @@ export interface Recipe {
   status: RecipeStatus;
   cookingTime?: number;
   rating?: number;
+  createdAt: string;
   tags: Tag[];
 }
 

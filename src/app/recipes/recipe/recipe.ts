@@ -2,9 +2,10 @@ import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { type Recipe } from './recipe.model';
 import { CardComponent } from '../../shared/card/card';
 import { RecipesService } from '../recipes.service';
+import { DatePipe } from '@angular/common';
 @Component({
   selector: 'app-recipe',
-  imports: [CardComponent],
+  imports: [CardComponent, DatePipe],
   templateUrl: './recipe.html',
   styleUrl: './recipe.css',
 })
