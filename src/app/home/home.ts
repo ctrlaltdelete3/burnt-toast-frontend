@@ -1,9 +1,8 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { Category } from '../category/category.model';
 import { CategoryService } from '../category/category.services';
 import { CategoryComponent } from '../category/category';
 import { RecipesComponent } from '../recipes/recipes';
-
 @Component({
   selector: 'app-home',
   imports: [CategoryComponent, RecipesComponent],
@@ -12,16 +11,16 @@ import { RecipesComponent } from '../recipes/recipes';
 })
 export class HomeComponent implements OnInit {
   private categoryService = inject(CategoryService);
-  categories: Category[] = [];
+  categories = signal<Category[]>([]);
   selectedCategoryId?: number;
 
   get selectedCategory() {
-    return this.categories.find((category) => category.id === this.selectedCategoryId);
+    return this.categories().find((category) => category.id === this.selectedCategoryId);
   }
 
   ngOnInit() {
     this.categoryService.getCategories().subscribe({
-      next: (data) => (this.categories = data),
+      next: (data) => this.categories.set(data),
       error: (error) => console.error('An error occurred while getting categories: ', error),
     });
   }

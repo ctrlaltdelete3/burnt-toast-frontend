@@ -1,6 +1,6 @@
 <main>
   <ul id="categories">
-    @for (category of categories; track category.id) {
+    @for (category of categories(); track category.id) {
       <li>
         <app-category
           [category]="category"

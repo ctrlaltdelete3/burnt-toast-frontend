@@ -22,10 +22,11 @@
     </p>
     <p class="form-field">
       <label for="status">Status</label>
-      <select id="status" name="status" [(ngModel)]="enteredStatus"></select>
-      <option value="WANT_TO_TRY">Want to try</option>
-      <option value="TRIED">Tried</option>
-      <option value="FAVORITE">Favorite</option>
+      <select id="status" name="status" [(ngModel)]="enteredStatus">
+        <option value="WANT_TO_TRY">Want to try</option>
+        <option value="TRIED">Tried</option>
+        <option value="FAVORITE">Favorite</option>
+      </select>
     </p>
     <p class="actions">
       <button type="button" class="cancel" (click)="onCancel()">Cancel</button>

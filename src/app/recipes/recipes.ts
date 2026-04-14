@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnChanges, signal, SimpleChanges } from '@angular/core';
 import { RecipeComponent } from './recipe/recipe';
 import { NewRecipeComponent } from './new-recipe/new-recipe';
 import { RecipesService } from './recipes.service';
@@ -9,18 +9,17 @@ import { Recipe } from './recipe/recipe.model';
   templateUrl: './recipes.html',
   styleUrl: './recipes.css',
 })
-export class RecipesComponent implements OnInit {
+export class RecipesComponent implements OnChanges {
   @Input({ required: true }) categoryId!: number;
   @Input({ required: true }) name?: string;
   isAddingRecipe = false;
-  recipes: Recipe[] = [];
+  recipes = signal<Recipe[]>([]);
   private recipesService = inject(RecipesService);
 
-  ngOnInit() {
-    this.recipesService.getRecipes(this.categoryId).subscribe({
-      next: (data) => (this.recipes = data),
-      error: (error) => console.error('Error with getting the recipes: ', error),
-    });
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['categoryId']) {
+      this.loadRecipes();
+    }
   }
 
   onStartAddRecipe() {
@@ -29,5 +28,13 @@ export class RecipesComponent implements OnInit {
 
   onCloseAddRecipe() {
     this.isAddingRecipe = false;
+    this.loadRecipes();
+  }
+
+  loadRecipes() {
+    this.recipesService.getRecipes(this.categoryId).subscribe({
+      next: (data) => this.recipes.set(data),
+      error: (error) => console.error('Error with getting the recipes: ', error),
+    });
   }
 }

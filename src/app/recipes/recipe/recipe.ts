@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { type Recipe } from './recipe.model';
 import { CardComponent } from '../../shared/card/card';
 import { RecipesService } from '../recipes.service';
@@ -10,9 +10,13 @@ import { RecipesService } from '../recipes.service';
 })
 export class RecipeComponent {
   @Input({ required: true }) recipe!: Recipe;
+  @Output() deleted = new EventEmitter<void>();
   private recipeService = inject(RecipesService);
 
   onDelete() {
-    this.recipeService.removeRecipe(this.recipe.id).subscribe();
+    this.recipeService.removeRecipe(this.recipe.id).subscribe({
+      next: () => this.deleted.emit(),
+      error: (error) => console.error('Error deleting recipe: ', error),
+    });
   }
 }
