@@ -2,6 +2,14 @@
   <app-new-recipe [categoryId]="categoryId" (ifClose)="onCloseAddRecipe()"></app-new-recipe>
 }
 
+@if (isEditingRecipe && selectedRecipe) {
+  <app-edit-recipe
+    [recipe]="selectedRecipe"
+    (ifClose)="onCloseEditRecipe()"
+    (saved)="onCloseEditRecipe()"
+  ></app-edit-recipe>
+}
+
 <section id="recipes">
   <header>
     <div>
@@ -13,11 +21,23 @@
     </menu>
   </header>
 
-  <ul>
-    @for (item of recipes(); track item.id) {
-      <li>
-        <app-recipe [recipe]="item" (deleted)="loadRecipes()"></app-recipe>
-      </li>
-    }
-  </ul>
+  @if (selectedRecipe) {
+    <app-recipe-detail
+      [recipe]="selectedRecipe"
+      (back)="onBack()"
+      (edit)="onEdit()"
+    ></app-recipe-detail>
+  } @else {
+    <ul>
+      @for (item of recipes(); track item.id) {
+        <li>
+          <app-recipe
+            [recipe]="item"
+            (deleted)="loadRecipes()"
+            (selected)="onSelectRecipe($event)"
+          ></app-recipe>
+        </li>
+      }
+    </ul>
+  }
 </section>

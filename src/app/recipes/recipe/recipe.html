@@ -2,6 +2,9 @@
   <article>
     <h2>{{ recipe.title }}</h2>
     <p class="date">{{ recipe.createdAt | date: 'dd.MM.yyyy' }}</p>
+    @if (recipe.cookingTime) {
+      <p>🕐 {{ recipe.cookingTime }} min</p>
+    }
     <p>{{ recipe.notes }}</p>
     <p class="status">
       @switch (recipe.status) {
@@ -17,7 +20,7 @@
       }
     </p>
     <p class="actions">
-      <button>Try it out!</button>
+      <button (click)="onTryItOut()">Try it out!</button>
       <button class="delete" (click)="onDelete()">Delete</button>
     </p>
   </article>

@@ -3,9 +3,11 @@ import { RecipeComponent } from './recipe/recipe';
 import { NewRecipeComponent } from './new-recipe/new-recipe';
 import { RecipesService } from './recipes.service';
 import { Recipe } from './recipe/recipe.model';
+import { RecipeDetailComponent } from './recipe-detail/recipe-detail';
+import { EditRecipeComponent } from './edit-recipe/edit-recipe';
 @Component({
   selector: 'app-recipes',
-  imports: [RecipeComponent, NewRecipeComponent],
+  imports: [RecipeComponent, NewRecipeComponent, RecipeDetailComponent, EditRecipeComponent],
   templateUrl: './recipes.html',
   styleUrl: './recipes.css',
 })
@@ -14,6 +16,8 @@ export class RecipesComponent implements OnChanges {
   @Input({ required: true }) name?: string;
   @Input({ required: true }) categoryDescription?: string;
   isAddingRecipe = false;
+  isEditingRecipe = false;
+  selectedRecipe: Recipe | null = null;
   recipes = signal<Recipe[]>([]);
   private recipesService = inject(RecipesService);
 
@@ -37,5 +41,23 @@ export class RecipesComponent implements OnChanges {
       next: (data) => this.recipes.set(data),
       error: (error) => console.error('Error with getting the recipes: ', error),
     });
+  }
+
+  onSelectRecipe(recipe: Recipe) {
+    this.selectedRecipe = recipe;
+  }
+
+  onBack() {
+    this.selectedRecipe = null;
+  }
+
+  onEdit() {
+    this.isEditingRecipe = true;
+  }
+
+  onCloseEditRecipe() {
+    this.isEditingRecipe = false;
+    this.selectedRecipe = null;
+    this.loadRecipes();
   }
 }

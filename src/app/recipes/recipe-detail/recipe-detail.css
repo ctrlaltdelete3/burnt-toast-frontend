@@ -1,0 +1,106 @@
+#recipe-detail {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1.75rem 2rem;
+  max-width: 600px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #4aa86a;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 1.25rem;
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+
+.back-btn:hover {
+  color: #3d9059;
+}
+
+h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 0.75rem;
+}
+
+p a {
+  color: #4aa86a;
+  text-decoration: none;
+}
+
+p a:hover {
+  text-decoration: underline;
+}
+
+.notes {
+  background-color: #f9f9f9;
+  border-left: 3px solid #4aa86a;
+  padding: 0.6rem 0.85rem;
+  border-radius: 4px;
+  color: #555;
+  font-style: italic;
+}
+
+.status {
+  font-weight: 500;
+  color: #444;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.tag {
+  background-color: #eaf6ee;
+  color: #3d9059;
+  border: 1px solid #b6e0c4;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.date {
+  font-style: italic;
+  color: #aaa;
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.edit-btn {
+  background-color: #4aa86a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.edit-btn:hover {
+  background-color: #3d9059;
+}
