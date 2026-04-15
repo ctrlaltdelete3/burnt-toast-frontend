@@ -16,6 +16,7 @@ export interface Recipe {
   rating?: number;
   createdAt: string;
   tags: Tag[];
+  thumbnailUrl?: string;
 }
 
 export interface NewRecipeData {

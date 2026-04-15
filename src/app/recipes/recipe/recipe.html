@@ -1,5 +1,8 @@
 <app-card>
   <article>
+    @if (recipe.thumbnailUrl) {
+      <img class="thumbnail" [src]="recipe.thumbnailUrl" [alt]="recipe.title" />
+    }
     <h2>{{ recipe.title }}</h2>
     <p class="date">{{ recipe.createdAt | date: 'dd.MM.yyyy' }}</p>
     @if (recipe.cookingTime) {
