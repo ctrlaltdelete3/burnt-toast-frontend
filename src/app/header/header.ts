@@ -9,6 +9,10 @@ import { AuthService } from '../auth/auth.service';
 export class HeaderComponent {
   private authService = inject(AuthService);
 
+  get isLoggedIn() {
+    return this.authService.isLoggedIn();
+  }
+
   onLogout() {
     this.authService.logout();
   }

@@ -5,9 +5,16 @@ import { RecipesService } from './recipes.service';
 import { Recipe } from './recipe/recipe.model';
 import { RecipeDetailComponent } from './recipe-detail/recipe-detail';
 import { EditRecipeComponent } from './edit-recipe/edit-recipe';
+import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-recipes',
-  imports: [RecipeComponent, NewRecipeComponent, RecipeDetailComponent, EditRecipeComponent],
+  imports: [
+    RecipeComponent,
+    NewRecipeComponent,
+    RecipeDetailComponent,
+    EditRecipeComponent,
+    FormsModule,
+  ],
   templateUrl: './recipes.html',
   styleUrl: './recipes.css',
 })
@@ -17,12 +24,15 @@ export class RecipesComponent implements OnChanges {
   @Input({ required: true }) categoryDescription?: string;
   isAddingRecipe = false;
   isEditingRecipe = false;
+  searchQuery = '';
+  selectedStatus = '';
   selectedRecipe: Recipe | null = null;
   recipes = signal<Recipe[]>([]);
   private recipesService = inject(RecipesService);
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['categoryId']) {
+      this.selectedRecipe = null;
       this.loadRecipes();
     }
   }
@@ -59,5 +69,21 @@ export class RecipesComponent implements OnChanges {
     this.isEditingRecipe = false;
     this.selectedRecipe = null;
     this.loadRecipes();
+  }
+
+  onSearch() {
+    if (!this.categoryId) return;
+    if (!this.searchQuery && !this.selectedStatus) {
+      this.loadRecipes();
+      return;
+    }
+
+    this.recipesService
+      .searchRecipes(this.searchQuery, this.selectedStatus, this.categoryId)
+      .subscribe((data) => this.recipes.set(data));
+  }
+
+  resetView() {
+    this.selectedRecipe = null;
   }
 }

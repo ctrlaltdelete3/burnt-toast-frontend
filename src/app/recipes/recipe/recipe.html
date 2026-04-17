@@ -7,8 +7,9 @@
     <p class="date">{{ recipe.createdAt | date: 'dd.MM.yyyy' }}</p>
     @if (recipe.cookingTime) {
       <p>🕐 {{ recipe.cookingTime }} min</p>
+    } @else {
+      <p>🕐 - min</p>
     }
-    <p>{{ recipe.notes }}</p>
     <p class="status">
       @switch (recipe.status) {
         @case ('FAVORITE') {

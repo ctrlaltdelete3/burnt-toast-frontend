@@ -10,6 +10,20 @@
   ></app-edit-recipe>
 }
 
+<div class="search-bar">
+  <input
+    [(ngModel)]="searchQuery"
+    (input)="onSearch()"
+    placeholder="Search  all recipes in this category..."
+  />
+  <select [(ngModel)]="selectedStatus" (change)="onSearch()">
+    <option value="">All recipes</option>
+    <option value="WANT_TO_TRY">Want to try</option>
+    <option value="TRIED">Tried</option>
+    <option value="FAVORITE">Favorite</option>
+  </select>
+</div>
+
 <section id="recipes">
   <header>
     <div>

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, ViewChild, inject, signal } from '@angular/core';
 import { Category } from '../category/category.model';
 import { CategoryService } from '../category/category.services';
 import { CategoryComponent } from '../category/category';
@@ -11,6 +11,7 @@ import { RecipesComponent } from '../recipes/recipes';
 })
 export class HomeComponent implements OnInit {
   private categoryService = inject(CategoryService);
+  @ViewChild(RecipesComponent) recipesComponent?: RecipesComponent;
   categories = signal<Category[]>([]);
   selectedCategoryId?: number;
 
@@ -27,5 +28,6 @@ export class HomeComponent implements OnInit {
 
   onSelectCategory(id: number) {
     this.selectedCategoryId = id;
+    this.recipesComponent?.resetView();
   }
 }

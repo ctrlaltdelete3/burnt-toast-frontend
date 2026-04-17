@@ -4,5 +4,7 @@
     <h1>BurntToast</h1>
     <p>Where ambition meets "I swear I followed the recipe".</p>
   </div>
-  <button class="logout-btn" (click)="onLogout()">Logout</button>
+  @if (isLoggedIn) {
+    <button class="logout-btn" (click)="onLogout()">Logout</button>
+  }
 </header>

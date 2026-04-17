@@ -15,6 +15,13 @@ h1 {
   letter-spacing: 0.5px;
 }
 
+p {
+  font-size: 0.8rem;
+  font-style: italic;
+  margin: 0;
+  opacity: 0.9;
+}
+
 img {
   height: 48px;
   width: auto;

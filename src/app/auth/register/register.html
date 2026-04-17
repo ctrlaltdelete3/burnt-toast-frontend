@@ -1,0 +1,38 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h2>Register</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <span>Email is required.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="username">Username</label>
+        <input id="username" type="text" formControlName="username" />
+        @if (form.controls.username.touched && form.controls.username.invalid) {
+          <span>Username is required.</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <span>Password must be at least 8 characters.</span>
+        }
+      </div>
+
+      @if (errorMessage !== '') {
+        <p class="error-message">{{ errorMessage }}</p>
+      }
+      <!-- <p ngIf="errorMessage" class="error-message">{{ errorMessage }}</p> -->
+
+      <button type="submit" [disabled]="form.invalid">Register</button>
+      <p class="switch-link">Already have an account? <a routerLink="/login">Login</a></p>
+    </form>
+  </div>
+</div>

@@ -1,40 +1,45 @@
 <div id="recipe-detail">
-  <button class="back-btn" (click)="back.emit()">← Back</button>
-  <h2>{{ recipe.title }}</h2>
-  @if (recipe.url) {
-    <p><a [href]="recipe.url" target="_blank">Open recipe link</a></p>
+  @if (recipe.thumbnailUrl) {
+    <img class="detail-thumbnail" [src]="recipe.thumbnailUrl" [alt]="recipe.title" />
   }
-  @if (recipe.notes) {
-    <p class="notes">{{ recipe.notes }}</p>
-  }
-  <p class="status">
-    @switch (recipe.status) {
-      @case ('FAVORITE') {
-        ⭐ Favorite
-      }
-      @case ('TRIED') {
-        ✅ Tried
-      }
-      @case ('WANT_TO_TRY') {
-        🔖 Want to try
-      }
+  <div class="detail-content">
+    <button class="back-btn" (click)="back.emit()">← Back</button>
+    <h2>{{ recipe.title }}</h2>
+    @if (recipe.url) {
+      <p><a [href]="recipe.url" target="_blank">Open recipe link</a></p>
     }
-  </p>
-  @if (recipe.cookingTime) {
-    <p>🕐 {{ recipe.cookingTime }} min</p>
-  }
-  @if (recipe.rating) {
-    <p>⭐ {{ recipe.rating }} / 5</p>
-  }
-  @if (recipe.tags && recipe.tags.length > 0) {
-    <div class="tags">
-      @for (tag of recipe.tags; track tag.id) {
-        <span class="tag">{{ tag.name }}</span>
+    @if (recipe.notes) {
+      <p class="notes">{{ recipe.notes }}</p>
+    }
+    <p class="status">
+      @switch (recipe.status) {
+        @case ('FAVORITE') {
+          ⭐ Favorite
+        }
+        @case ('TRIED') {
+          ✅ Tried
+        }
+        @case ('WANT_TO_TRY') {
+          🔖 Want to try
+        }
       }
+    </p>
+    @if (recipe.cookingTime) {
+      <p>🕐 {{ recipe.cookingTime }} min</p>
+    }
+    @if (recipe.rating) {
+      <p>⭐ {{ recipe.rating }} / 5</p>
+    }
+    @if (recipe.tags && recipe.tags.length > 0) {
+      <div class="tags">
+        @for (tag of recipe.tags; track tag.id) {
+          <span class="tag">{{ tag.name }}</span>
+        }
+      </div>
+    }
+    <p class="date">Added: {{ recipe.createdAt | date: 'dd.MM.yyyy' }}</p>
+    <div class="actions">
+      <button class="edit-btn" (click)="edit.emit()">Edit</button>
     </div>
-  }
-  <p class="date">Added: {{ recipe.createdAt | date: 'dd.MM.yyyy' }}</p>
-  <div class="actions">
-    <button class="edit-btn" (click)="edit.emit()">Edit</button>
   </div>
 </div>

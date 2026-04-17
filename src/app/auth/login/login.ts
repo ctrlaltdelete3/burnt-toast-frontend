@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../auth.service';
@@ -9,16 +9,15 @@ import { AuthService } from '../auth.service';
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   private router = inject(Router);
   private authService = inject(AuthService);
+  errorMessage = '';
 
   form = new FormGroup({
     username: new FormControl('', [Validators.required]),
     password: new FormControl('', [Validators.required, Validators.minLength(8)]),
   });
-
-  errorMessage = '';
 
   onSubmit() {
     if (this.form.invalid) return;
@@ -28,5 +27,9 @@ export class LoginComponent {
       next: () => this.router.navigate(['/app']),
       error: () => (this.errorMessage = 'Wrong username or password.'),
     });
+  }
+
+  ngOnInit() {
+    this.authService.clearToken();
   }
 }

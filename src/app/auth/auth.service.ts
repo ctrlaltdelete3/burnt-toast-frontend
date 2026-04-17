@@ -16,12 +16,26 @@ export class AuthService {
     );
   }
 
-  logout() {
+  register(email: string, username: string, password: string) {
+    return this.httpClient
+      .post<{ token: string }>('/api/auth/register', { email, username, password })
+      .pipe(
+        tap((response) => {
+          localStorage.setItem('token', response.token);
+        }),
+      );
+  }
+
+  clearToken() {
     localStorage.removeItem('token');
-    this.router.navigate(['/login']);
   }
 
   isLoggedIn() {
     return !!localStorage.getItem('token');
+  }
+
+  logout() {
+    this.clearToken();
+    this.router.navigate(['/login']);
   }
 }
