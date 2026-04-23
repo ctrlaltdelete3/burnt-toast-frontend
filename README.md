@@ -1,59 +1,50 @@
-# BurntToastFrontend
+# Burnt Toast — Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+A recipe planner web application built with Angular 18. Users can register, log in, browse recipes by category, add new recipes (with automatic thumbnail fetching), edit and delete their own recipes, and search by title.
 
-## Development server
+> This is a learning project built to get hands-on experience with Angular 18, TypeScript, RxJS, and related tooling in a short timeframe. It is intentionally not production-ready — see [Known Limitations](#known-limitations) at the bottom for a full list of what's missing or should be improved.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## Stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Angular 18** — standalone components, signals, functional guards and interceptors
+- **RxJS** — HTTP calls via `HttpClient`
+- **Reactive Forms** — login and register
+- **JWT** — token stored in localStorage, attached to requests via interceptor
+- **Nginx** — serves the static build on the Hetzner VPS
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Deployment
 
-```bash
-ng generate component component-name
-```
+- **Frontend:** Hetzner VPS (Ubuntu 24.04), served by Nginx at `http://46.224.185.177`
+- **Backend:** Same Hetzner VPS, Spring Boot in Docker on port 8081
+- **Database:** MySQL in Docker on the same VPS
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## Known Limitations
 
-## Building
+These are known issues and missing features. They are not oversights — the goal of this project was to learn Angular 18, Spring Boot, Docker, and deployment in a short timeframe, not to build a production-ready application.
 
-To build the project run:
+### Missing features
 
-```bash
-ng build
-```
+- **No loading indicators** — no spinner or disabled state while async requests are in progress; users can click submit multiple times
+- **No toast/snackbar notifications** — errors are only logged to the console or shown inline where explicitly handled
+- **No token expiration handling** — the auth interceptor does not catch 401 responses; if a token expires mid-session, the user is not redirected to login
+- **No token validation on client** — `isLoggedIn()` only checks whether a token exists in localStorage, not whether it is valid or expired
+- **Search missing debounce** — every keystroke triggers an API call; should use `debounceTime` from RxJS
+- **Inconsistent form strategy** — `NewRecipeComponent` uses template-driven forms (`ngModel`) while `EditRecipeComponent` uses reactive forms; should be standardised
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Security concerns
 
-## Running unit tests
+- **localStorage for JWT** — tokens in localStorage are vulnerable to XSS; `httpOnly` cookies would be more secure
+- **No logout confirmation** — accidental logout is possible with a single click
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Code quality
 
-```bash
-ng test
-```
+- **No unit tests** — intentionally skipped to focus on feature development and learning
+- **Error handling is minimal** — most HTTP errors are caught with `console.error()` only
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+_And probably more bugs and issues that I haven't listed here since time spent finding them and writing them down is time I could spend fixing them._ 🤓
