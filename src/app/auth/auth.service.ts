@@ -35,7 +35,11 @@ export class AuthService {
   }
 
   logout() {
-    this.clearToken();
-    this.router.navigate(['/login']);
+    return this.httpClient.post('/api/auth/logout', null).pipe(
+      tap(() => {
+        this.clearToken();
+        this.router.navigate(['/login']);
+      }),
+    );
   }
 }

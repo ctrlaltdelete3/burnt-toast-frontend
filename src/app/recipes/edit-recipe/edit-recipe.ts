@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, Input, OnInit, Output, output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 import { NewRecipeData, Recipe } from '../recipe/recipe.model';
 import { RecipesService } from '../recipes.service';
 import { FormsModule } from '@angular/forms';

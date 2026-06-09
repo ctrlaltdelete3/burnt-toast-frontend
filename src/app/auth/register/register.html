@@ -29,7 +29,6 @@
       @if (errorMessage !== '') {
         <p class="error-message">{{ errorMessage }}</p>
       }
-      <!-- <p ngIf="errorMessage" class="error-message">{{ errorMessage }}</p> -->
 
       <button type="submit" [disabled]="form.invalid">Register</button>
       <p class="switch-link">Already have an account? <a routerLink="/login">Login</a></p>
