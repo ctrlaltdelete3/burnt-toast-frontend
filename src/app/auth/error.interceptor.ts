@@ -1,16 +1,18 @@
-import { HttpClient, HttpInterceptorFn } from '@angular/common/http';
+import { HttpBackend, HttpClient, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, switchMap, throwError } from 'rxjs';
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
-  const httpClient = inject(HttpClient);
+  const httpBackend = inject(HttpBackend);
   const router = inject(Router);
+
   return next(req).pipe(
     catchError((error) => {
       //note: this is to prevent infinite loop: if the refresh endpoint itself returns 401, don't try to refresh again
       if (error.status === 401 && !req.url.includes('/api/auth/refresh')) {
-        return httpClient.post<{ token: string }>('/api/auth/refresh', null).pipe(
+        const refreshClient = new HttpClient(httpBackend);
+        return refreshClient.post<{ token: string }>('/api/auth/refresh', null).pipe(
           switchMap((response) => {
             localStorage.setItem('token', response.token);
             const newRequest = req.clone({
