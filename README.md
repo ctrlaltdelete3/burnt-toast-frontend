@@ -4,9 +4,8 @@ A recipe planner web application built with Angular 18. Users can register, log 
 
 > This is a learning project built to get hands-on experience with Angular 18, TypeScript, RxJS, and related tooling in a short timeframe. It is intentionally not production-ready — see [Known Limitations](#known-limitations) at the bottom for a full list of what's missing or should be improved.
 
-> Dummy user for trying out the app:  
-> **username:** testUser1  
-> **password:** testUser1_Password
+> **Live demo:** http://46.224.185.177/app  
+> Dummy user for trying out the app: **username:** testUser1 · **password:** testUser1_Password
 
 ---
 
