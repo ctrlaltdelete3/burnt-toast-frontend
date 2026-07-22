@@ -14,7 +14,7 @@ A recipe planner web application built with Angular 18. Users can register, log 
 - **Angular 18** — standalone components, signals, functional guards and interceptors
 - **RxJS** — HTTP calls via `HttpClient`
 - **Reactive Forms** — login and register
-- **JWT** — token stored in localStorage, attached to requests via interceptor
+- **JWT** — short-lived access token stored in localStorage, attached to requests via interceptor; silent refresh via HttpOnly cookie when a request gets a 401
 - **Nginx** — serves the static build on the Hetzner VPS
 
 ---
@@ -35,10 +35,10 @@ These are known issues and missing features. They are not oversights — the goa
 
 - **No loading indicators** — no spinner or disabled state while async requests are in progress; users can click submit multiple times
 - **No toast/snackbar notifications** — errors are only logged to the console or shown inline where explicitly handled
-- **No token expiration handling** — the auth interceptor does not catch 401 responses; if a token expires mid-session, the user is not redirected to login
+- **No redirect back to the originally requested page** — if a silent token refresh fails, the user is sent to `/login` but isn't returned to the page they were on after logging back in
 - **No token validation on client** — `isLoggedIn()` only checks whether a token exists in localStorage, not whether it is valid or expired
 - **Search missing debounce** — every keystroke triggers an API call; should use `debounceTime` from RxJS
-- **Inconsistent form strategy** — `NewRecipeComponent` uses template-driven forms (`ngModel`) while `EditRecipeComponent` uses reactive forms; should be standardised
+- **Only template-driven forms** — both `NewRecipeComponent` and `EditRecipeComponent` use `ngModel`; Reactive Forms (with `Validators`) would scale better as the forms grow
 
 ### Security concerns
 
